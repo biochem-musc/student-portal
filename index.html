@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <script src="analytics.js"></script>
     <meta charset="UTF-8">
@@ -7,14 +8,16 @@
 
     <!-- 1. Standard SEO Tags -->
     <title>Biochemistry Graduate Programs | Mahidol University</title>
-    <meta name="description" content="Official guide for Admission, Check-in, and Study Plans for the Biochemistry Graduate Programs at Mahidol University.">
+    <meta name="description"
+        content="Official guide for Admission, Check-in, and Study Plans for the Biochemistry Graduate Programs at Mahidol University.">
 
     <!-- 2. Open Graph Tags (For LINE, Facebook, etc.) -->
     <!-- This is the bold title in the chat -->
     <meta property="og:title" content="Biochemistry Graduate Programs - Mahidol University">
     <!-- This is the small description text under the title -->
-    <meta property="og:description" content="Apply now! Explore our Master's and Doctoral study plans, admission requirements, and student guide.">
-    
+    <meta property="og:description"
+        content="Apply now! Explore our Master's and Doctoral study plans, admission requirements, and student guide.">
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <link rel="stylesheet" href="styles.css">
@@ -55,7 +58,7 @@
         .column {
             border-radius: 40px;
             padding: 2.5rem;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
             display: flex;
             flex-direction: column;
             gap: 1.2rem;
@@ -69,8 +72,13 @@
             gap: 1.5rem;
         }
 
-        .new-students-col { background-color: var(--newbie-yellow); }
-        .current-students-col { background-color: var(--current-teal); }
+        .new-students-col {
+            background-color: var(--newbie-yellow);
+        }
+
+        .current-students-col {
+            background-color: var(--current-teal);
+        }
 
         .col-title {
             text-align: center;
@@ -115,7 +123,7 @@
         }
 
         .divider {
-            border-top: 2px dashed rgba(0,0,0,0.1);
+            border-top: 2px dashed rgba(0, 0, 0, 0.1);
             margin: 0.5rem 0;
         }
 
@@ -192,6 +200,7 @@
         }
     </style>
 </head>
+
 <body>
 
     <header class="header">
@@ -200,14 +209,14 @@
     </header>
 
     <main class="main-container" id="menuContainer">
-        
+
         <!-- Section 1: Newcoming Students -->
         <section class="column new-students-col" id="newStudents" onclick="openMenu('newStudents')">
             <button class="back-btn" onclick="closeMenu(event)">
                 <i data-lucide="chevron-left" style="width:18px"></i> Back
             </button>
             <h2 class="col-title">New Students</h2>
-            
+
             <div class="menu-content">
                 <a href="new-students/study-plans.html" class="link-item">
                     <div class="icon-box"><i data-lucide="map"></i></div>
@@ -246,7 +255,7 @@
                 <i data-lucide="chevron-left" style="width:18px"></i> Back
             </button>
             <h2 class="col-title">Current Students</h2>
-            
+
             <div class="menu-content">
                 <a href="current-students/eng-score-submission.html" class="link-item">
                     <div class="icon-box"><i data-lucide="languages"></i></div>
@@ -290,11 +299,11 @@
     display: flex;
     align-items: center;
     justify-content: center;">
-    <span>
-        <span style="font-weight: 500">Created by Kritsadapan Takkrathok</span>
-        <br>Email: kritsadapan.tak@mahidol.ac.th
-        <br>Last update: July 22, 2026
-    </span>
+        <span>
+            <span style="font-weight: 500">Created by Kritsadapan Takkrathok</span>
+            <br>Email: kritsadapan.tak@mahidol.ac.th
+            <br>Last update: September 13, 2026
+        </span>
     </section>
 
     <script>
@@ -302,11 +311,11 @@
 
         function openMenu(id) {
             if (window.innerWidth > 768) return;
-            
+
             const selected = document.getElementById(id);
             const otherId = id === 'newStudents' ? 'currentStudents' : 'newStudents';
             const other = document.getElementById(otherId);
-            
+
             selected.classList.add('active');
             other.classList.add('hidden-mobile');
             document.body.style.overflow = 'hidden'; // Prevent scrolling background
@@ -314,14 +323,15 @@
 
         function closeMenu(event) {
             event.stopPropagation(); // Prevent re-triggering openMenu
-            
+
             const activeCol = document.querySelector('.column.active');
             const hiddenCol = document.querySelector('.column.hidden-mobile');
-            
+
             if (activeCol) activeCol.classList.remove('active');
             if (hiddenCol) hiddenCol.classList.remove('hidden-mobile');
             document.body.style.overflow = 'auto';
         }
     </script>
 </body>
+
 </html>
