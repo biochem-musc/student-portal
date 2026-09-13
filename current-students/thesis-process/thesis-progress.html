@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../../analytics.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thesis Progress Submission</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../../styles.css">
+    <style>
+        body {
+            background-color: var(--bg-warm);
+            color: var(--text-dark);
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .announcement-banner {
+            background: #fee2e2;
+            border-left: 5px solid #ef4444;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        h1 {
+            color: var(--deep-orange);
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section {
+            margin-bottom: 2.5rem;
+        }
+
+        .role-card {
+            border: 1px solid var(--soft-gray);
+            border-radius: 20px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            background: #fafafa;
+        }
+
+        .role-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: var(--info-blue);
+        }
+
+        .step-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+
+        .step-number {
+            background: var(--newbie-yellow);
+            color: var(--deep-orange);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-weight: bold;
+        }
+
+        .contact-box {
+            background: var(--white);
+            border: 1px solid #e2e8f0;
+            padding: 1rem;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .contact-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .contact-item:last-child { border-bottom: none; }
+
+        .system-link-box {
+            background: #f0f9fa;
+            border: 1px dashed var(--current-teal);
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--info-blue);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+
+        .workflow-visual {
+            background: #fff;
+            padding: 1rem;
+            border-radius: 12px;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #475569;
+            margin-top: 10px;
+            border: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="../thesis-process.html" class="back-nav">
+        <i data-lucide="arrow-left"></i> Back to Thesis Process
+    </a>
+
+    <h1>Thesis Progress Submission</h1>
+
+    <div class="announcement-banner">
+        <i data-lucide="alert-circle" style="color: #ef4444"></i>
+        <p><strong>Notice:</strong> Beginning in Semester 1/2026, the <strong>Seminar Passport</strong> will be incorporated as one of the requirements for submitting your semester research progress, in addition to the research progress report itself.
+            See the brief summary of seminar requirement <a href="../../download/Seminar-Progress_Guide.png" style="color: var(--info-blue); word-break: break-all;" target="_blank"> <span>here</span></a>.
+        </p>
+    </div>
+
+    <!-- Student Section -->
+    <div class="section">
+        <div class="role-card">
+            <div class="role-header">
+                <i data-lucide="user"></i> For Students
+            </div>
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div>
+                    <p>Prepare the progress report and save it as a <strong>PDF file</strong> using the filename format <strong>StudentID-Name-Year-Semester</strong> (e.g., 6830000-Sofia La-2026-1).
+                    <br>Download the progress report template <a href="../../download/Thesis_Progress_Report_Form.docx" style="color: var(--info-blue); word-break: break-all;" target="_blank"> <span>here</span></a>.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div>
+                    <p>Combine the progress report and Seminar Passport into a single PDF file.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div>
+                    <p>Submit the file directly to Major Advisor.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Advisor Section -->
+    <div class="section">
+        <div class="role-card">
+            <div class="role-header">
+                <i data-lucide="users"></i> For Advisors & Program Directors
+            </div>
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div>
+                    <p>Review and evaluate the submitted progress report.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div>
+                    <p>Sign the document in both the progress report and Seminar Passport sections.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div>
+                    <p>Upload the signed PDF file to the corresponding folder in the shared drive:
+                    <a href="https://drive.google.com/drive/folders/1NcBh-l--CMrTbxSr4AfYcZpwCKD6NJkQ?usp=sharing" style="color: var(--info-blue); word-break: break-all;" target="_blank"><br>Thesis Progress Folder</a>
+                    </p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-number">4</div>
+                <div>
+                    <p>Log in to the Online Thesis Advisor system and submit the evaluation through the following workflow:</p>
+                    <div class="workflow-visual">
+                        Online Thesis Advisor (อนุมัติ บฑ. ทุกประเภท) <br>
+                        &nbsp;↳ Grading for Thesis/Thematic Paper <br>
+                        &nbsp;&nbsp;&nbsp;↳ Evaluation of thesis for each term
+                    </div>
+                    <br><p>Note: For students who have not yet completed the proposal examination, the Program Director is responsible for submitting their thesis/dissertation grade.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="system-link-box">
+        <h3>Thesis Progress Submission Portal</h3>
+        <p>Accessible by Advisors and Program Directors</p>
+        <a href="https://graduate.mahidol.ac.th/Programme-director/login.php" target="_blank" class="btn-primary">
+            <i data-lucide="external-link"></i> Online Thesis Advisor System
+        </a>
+    </div>
+
+</div>
+
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>

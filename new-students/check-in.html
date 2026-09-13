@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="../analytics.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-in Process</title>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        body {
+            background-color: var(--bg-warm);
+            color: var(--text-dark);
+            padding: 2rem 1.5rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            color: var(--deep-orange);
+            font-size: 2.2rem;
+        }
+
+        h2 {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            border-bottom: 2px solid var(--newbie-yellow);
+            padding-bottom: 0.5rem;
+        }
+
+        /* --- Section 1: Steps --- */
+        .steps-container {
+            margin-bottom: 3rem;
+        }
+
+        .step-card {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 35px;
+            height: 35px;
+            background: var(--current-teal);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            z-index: 2;
+        }
+
+        .step-content {
+            padding-top: 5px;
+            flex: 1;
+        }
+
+        .checkin-link {
+            display: inline-block;
+            margin-top: 0px;
+            color: var(--info-blue);
+            font-weight: bold;
+            text-decoration: underline;
+            word-break: break-all;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 12px;
+            padding: 8px 16px;
+            background: var(--bg-warm);
+            color: var(--link-blue);
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+
+        .note-box {
+            background: #f1faee;
+            border-left: 4px solid var(--current-teal);
+            padding: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0 15px 15px 0;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .email-list {
+            margin-top: 10px;
+            list-style: none;
+        }
+
+        .email-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: bold;
+            color: var(--text-dark);
+        }
+
+        /* --- Section 2: Required Documents --- */
+        .doc-list-container {
+            background: var(--bg-warm);
+            padding: 1rem;
+            border-radius: 20px;
+        }
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.5rem;
+        }
+
+        .doc-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--white);
+            padding: 0.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .doc-icon {
+            color: var(--accent-orange);
+            flex-shrink: 0;
+        }
+
+        .doc-text {
+            font-size: 0.9rem;
+        }
+
+        .card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 1.2rem;
+            color: var(--info-blue);
+        }
+
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 1.5rem 0;
+        }
+
+        .btn-portal {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--deep-orange);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.85rem;
+            transition: opacity 0.2s;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: var(--info-blue);
+        }
+
+        .btn-portal:hover {
+            opacity: 0.9;
+        }
+
+        .highlight-box {
+            background: #fdf2f2;
+            border: 1px solid #fee2e2;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .highlight-box h4 {
+            color: var(--deep-orange);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .highlight-info {
+            background: #F5FFFA;
+            border: 1px solid #AFEEEE;
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            margin-bottom: 1.5rem;
+        } 
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 2;
+            gap: 1.25rem;
+            margin-top: 1rem;
+        }
+
+        .contact-card {
+            background: white;
+            border: 1px solid var(--soft-gray);
+            border-radius: 12px;
+            padding: 1rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            font-size: 0.9rem;
+        }
+
+        .email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--info-blue);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        .email-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 600px) {
+            .container { padding: 1.5rem; border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <a href="../index.html" class="back-nav">
+        <i data-lucide="arrow-left"></i> Back to Home
+    </a>
+
+    <h1>New Student Check-in Process</h1>
+
+    <!-- 1. Steps -->
+    <div class="steps-container">
+        <h2><i data-lucide="clipboard-check"></i> Check-in Steps</h2>
+
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-content">
+                <strong>Online Check-in</strong><br>
+                Upload required documents, download student materials, and check the health check-up schedule at the <strong>Online Check-in System</strong>.
+                <br>
+                <br>
+                    <!-- Thai Students -->
+                    <div class="link-btn">
+                        <a href="https://graduate.mahidol.ac.th/student-checkin-th/main/?page_name=bt_logon" target="_blank" class="checkin-link">For Thai Students</a>
+                    </div>
+                    <!-- International Students -->
+                    <div class="link-btn">
+                        <a href="https://graduate.mahidol.ac.th/student-checkin/login.php?program=2105MG00&year=2569&round=3" target="_blank" class="checkin-link">For International Students</a>
+                    </div>
+            </div>
+        </div>
+
+        <!-- Note Section -->
+        <div class="note-box">
+            <i data-lucide="info" style="width: 18px; vertical-align: middle; margin-right: 5px; color: var(--info-blue);"></i>
+            <strong>Warning Message When Filling the GR11A Form?</strong><br>
+            If a “Not Successful!” warning message appears, please try the following steps:
+            <br>
+            <em>1. Do not use special characters such as ' " * # ^
+            <br>
+                2. In the “Cumulative GPA” field, enter only a hyphen (-). (This field is not required, so entering “-” is sufficient.)
+            </em>
+        </div>
+
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-content">
+                <strong>Payment</strong><br>
+                Pay the new student registration and health check-up fee <strong>(Total: 3,000 Baht)</strong>.
+                <p style="font-size: 0.85rem; color: #666; margin-top: 5px;">*Required even if documents are still pending upload.</p>
+            </div>
+        </div>
+
+        <!-- Note Section -->
+        <div class="note-box">
+            <i data-lucide="info" style="width: 18px; vertical-align: middle; margin-right: 5px; color: var(--info-blue);"></i>
+            <strong>Incomplete Graduation?</strong><br>
+            If you haven't officially graduated yet, you may submit your degree certificate/graduation certificate and final transcript later via email.
+            <br>
+            <div class="email-list">
+                <div class="email-item">
+                    <i data-lucide="mail" style="width: 14px;"></i> Thai students: gradthai@mahidol.ac.th
+                </div>
+                <div class="email-item">
+                    <i data-lucide="mail" style="width: 14px;"></i> International students: gradinter@mahidol.ac.th
+                </div>
+            </div>
+            <br>
+            <em>Note: You will not be able to activate your Student Service System account for course registration until these official documents are submitted.</em>
+        </div>
+    </div>
+
+    <!-- 2. Documents -->
+    <div class="steps-container">
+        <h2><i data-lucide="upload-cloud"></i> Upload Checklist</h2>
+        <div class="doc-list-container">
+            <div class="doc-grid">
+                <div class="doc-item">
+                    <i data-lucide="camera" class="doc-icon"></i>
+                    <div class="doc-text">Formal portrait photo</div>
+                </div>
+                <div class="doc-item">
+                    <i data-lucide="award" class="doc-icon"></i>
+                    <div class="doc-text">Degree certificate or graduation certificate</div>
+                </div>
+                <div class="doc-item">
+                    <i data-lucide="file-check" class="doc-icon"></i>
+                    <div class="doc-text">Academic transcript (showing graduation date)</div>
+                </div>
+                <div class="doc-item">
+                    <i data-lucide="credit-card" class="doc-icon"></i>
+                    <div class="doc-text">National ID card or Passport copy</div>
+                </div>
+                <div class="doc-item">
+                    <i data-lucide="scroll" class="doc-icon"></i>
+                    <div class="doc-text">Name-surname change certificate / Marriage certificate (if any)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3: Visa Application -->
+    <div class="steps-container">
+    <h2><i data-lucide="globe"></i> Visa Process for International Students</h2>
+
+    <div class="highlight-info">
+    <p style="font-size: 0.9rem; margin-bottom: 12px; color: #555;">International students will be able to request documents for their student visa application <strong>after completing the new student check-in process</strong>. It is highly recommended that students are physically present in Thailand before the semester starts.</p>
+    </div>
+        
+    <div class="button-group">
+        <a href="../download/visa-flyer.jpg" target="_blank" class="btn-portal">
+            <i data-lucide="image"></i> Download Visa Process Flyer
+        </a>
+        <a href="../download/gria01-form.pdf" target="_blank" class="btn-portal btn-secondary">
+            <i data-lucide="file-text"></i> Download GRIA 01 Form
+        </a>
+    </div>
+
+    <!-- Submission Details -->
+    <div class="highlight-box">
+        <h4><i data-lucide="mail"></i> Requesting Program Director's Signature</h4>
+        <p style="font-size: 0.9rem; margin-bottom: 12px; color: #555;">After filling out your request form, please email the completed document directly to your respective Program Director to request their signature:</p>
+        
+        <div class="contact-grid">
+            <!-- MSc -->
+            <div class="contact-card">
+                <strong>Prof. Dr. Sarawut Jitrapakdee</strong><br>
+                <span>MSc Program Director</span><br>
+                <a href="mailto:sarawut.jit@mahidol.ac.th" class="email-link">
+                    <i data-lucide="mail" size="14"></i> sarawut.jit@mahidol.ac.th
+                </a>
+            </div>
+            <!-- PhD -->
+            <div class="contact-card">
+                <strong>Assoc. Prof. Dr. Thaned Kangsamaksin</strong><br>
+                <span>PhD Program Director</span><br>
+                <a href="mailto:thaned.kan@mahidol.ac.th" class="email-link">
+                    <i data-lucide="mail" size="14"></i> thaned.kan@mahidol.ac.th
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- External Link Integration -->
+    <div style="margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--soft-gray);">
+        <p style="font-size: 0.9rem; color: #666; display: flex; align-items: center; gap: 8px;">
+            <i data-lucide="info" size="16" style="color: var(--info-blue);"></i>
+            <span>For more detailed guidelines, please visit the official page: 
+                <a href="https://graduate.mahidol.ac.th/inter/current-students/?topic=VisaProcess" target="_blank" style="color: var(--info-blue); font-weight: bold; text-decoration: underline;">FGS Visa Process</a>
+            </span>
+        </p>
+    </div>
+    </div>
+
+<script>
+    lucide.createIcons();
+</script>
+</body>
+</html>
